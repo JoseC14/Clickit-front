@@ -1,3 +1,5 @@
+import { useState } from "react"
+
 const links = [
 	{ name: "Clickit", href: "home" },
 	{ name: "Encurtar URL", href: "shortUrl" },
@@ -5,18 +7,56 @@ const links = [
 ]
 
 export default function NavBar() {
+	const [toggle, setToggle] = useState(false)
 	return (
 		<nav className="sticky top-0 w-screen bg-blue-400 p-5">
-			<div>
-				<ul className="flex flex-row gap-20">
-					{links.map((link) => (
-						<li key={link.name}>
-							<span className="text-white cursor-pointer hover:text-gray">
-								{link.name}
-							</span>
-						</li>
-					))}
-				</ul>
+			<ul className="hidden md:flex flex-start flex-row items-center gap-20 ">
+				{links.map((link) => (
+					<li key={link.name}>
+						<span
+							className={`${link.name === "Clickit" ? "p-5 text-2xl hover:text-gray-300 text-white" : "text-white hover:text-gray-300"}  cursor-pointer`}>
+							{link.name}
+						</span>
+					</li>
+				))}
+			</ul>
+
+			<div className=" flex flex-col  gap-10 md:hidden left-0 w-full m-5 ">
+				<div className="flex flex-row justify-between">
+					<button
+						type="button"
+						onClick={() => setToggle(!toggle)}
+						className=" active:scale-90 transition">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="30"
+							height="30"
+							viewBox="0 0 30 30">
+							<path d="M3 7a1 1 0 1 0 0 2h24a1 1 0 1 0 0-2zm0 7a1 1 0 1 0 0 2h24a1 1 0 1 0 0-2zm0 7a1 1 0 1 0 0 2h24a1 1 0 1 0 0-2z" />
+						</svg>
+					</button>
+
+					<p className="text-xl p-2">Clickit</p>
+				</div>
+				{toggle ? (
+					<>
+						<ul className="flex flex-col gap-5 space-y-4 text-lg ">
+							{links.map((link) =>
+								link.name === "Clickit" ? (
+									<></>
+								) : (
+									<li key={link.name}>
+										<span className="text-white hover:text-gray-300">
+											{link.name}
+										</span>
+									</li>
+								),
+							)}
+						</ul>
+					</>
+				) : (
+					<></>
+				)}
 			</div>
 		</nav>
 	)
