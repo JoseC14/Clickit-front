@@ -9,7 +9,7 @@ const links = [
 export default function NavBar() {
 	const [toggle, setToggle] = useState(false)
 	return (
-		<nav className="sticky top-0 w-screen bg-blue-400 p-5">
+		<nav className="sticky top-0 w-screen bg-[#333332] p-5">
 			<ul className="hidden md:flex flex-start flex-row items-center gap-20 ">
 				{links.map((link) => (
 					<li key={link.name}>
