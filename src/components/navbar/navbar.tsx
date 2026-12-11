@@ -1,9 +1,9 @@
 import { useState } from "react"
-
+import { Link } from "react-router-dom"
 const links = [
-	{ name: "Clickit", href: "home" },
-	{ name: "Encurtar URL", href: "shortUrl" },
-	{ name: "Sobre", href: "about" },
+	{ name: "Clickit", href: "#" },
+	{ name: "Encurtar URL", href: "/" },
+	{ name: "Sobre", href: "/about" },
 ]
 
 export default function NavBar() {
@@ -15,7 +15,7 @@ export default function NavBar() {
 					<li key={link.name}>
 						<span
 							className={`${link.name === "Clickit" ? "p-5 text-2xl hover:text-gray-300 text-white" : "text-white hover:text-gray-300"}  cursor-pointer`}>
-							{link.name}
+							<Link to={link.href}>{link.name}</Link>
 						</span>
 					</li>
 				))}

@@ -33,7 +33,7 @@ export default function Footer() {
 			<div className="flex flex-col">
 				<p className=" p-5">José Carlos Pereira Vieira</p>
 
-				<Link to={"/login"}>Painel do Admnistrador</Link>
+				<Link to={"/login"}>Painel do Administrador</Link>
 			</div>
 		</footer>
 	)
