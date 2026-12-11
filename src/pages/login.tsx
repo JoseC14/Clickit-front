@@ -24,6 +24,8 @@ export default function Login() {
 			onSubmit={handleSubmit}
 			className="flex flex-col gap-5 items-center mt-20">
 			<input
+				required
+				type="email"
 				value={email}
 				onChange={(e) => setEmail(e.target.value)}
 				placeholder="E-mail"
