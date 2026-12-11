@@ -11,29 +11,37 @@ export default function Login() {
 
 	async function handleSubmit(e: React.FormEvent) {
 		e.preventDefault()
-		try {
-			await login(email, password)
+		const success = await login(email, password)
+		if (success) {
 			navigate("/dashboard")
-		} catch {
-			setError("E-mail ou senha inválidos")
+		} else {
+			setError("Email ou senha inválidos!")
 		}
 	}
 
 	return (
-		<form onSubmit={handleSubmit}>
+		<form
+			onSubmit={handleSubmit}
+			className="flex flex-col gap-5 items-center mt-20">
 			<input
 				value={email}
 				onChange={(e) => setEmail(e.target.value)}
 				placeholder="E-mail"
+				className="w-60 border border-solid border-black p-3 w-md"
 			/>
 			<input
 				type="password"
 				value={password}
 				onChange={(e) => setPassword(e.target.value)}
 				placeholder="Senha"
+				className="w-60 border border-solid border-black p-3 w-md"
 			/>
-			<button type="submit">Entrar</button>
-			{error && <p>{error}</p>}
+			<button
+				type="submit"
+				className="w-60 border-2 border-solid border-black p-3 w-md cursor-pointer hover:border-0 hover:bg-[#333332] hover:text-white transition">
+				Entrar
+			</button>
+			{error && <p className="text-black">{error}</p>}
 		</form>
 	)
 }

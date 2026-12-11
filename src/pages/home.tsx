@@ -1,7 +1,7 @@
 import { useState } from "react"
-import { usePost } from "../../hooks/usePost"
-import copy from "../../assets/copy.svg"
-import check from "../../assets/check.svg"
+import { usePost } from "../hooks/usePost"
+import copy from "../assets/copy.svg"
+import check from "../assets/check.svg"
 
 interface UrlBody {
 	originalUrl: string
@@ -10,7 +10,7 @@ interface UrlBody {
 interface UrlResponse {
 	shortCode: string
 }
-export default function EnterUrl() {
+export default function Home() {
 	const [originalUrl, setOriginalUrl] = useState("")
 	const [shortUrl, setShortUrl] = useState("")
 	const [isCopied, setIsCopied] = useState(false)

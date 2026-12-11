@@ -12,7 +12,7 @@ interface LoginResponse {
 export function AuthProvider({ children }: { children: React.ReactNode }) {
 	const [token, setToken] = useState(localStorage.getItem("token"))
 	const { post, loading, error } = usePost<LoginResponse, LoginBody>(
-		"http://localhost:3000/url",
+		"http://localhost:3000/auth/login",
 	)
 
 	async function login(email: string, password: string) {
@@ -24,7 +24,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 		if (result) {
 			localStorage.setItem("token", result.access_token)
 			setToken(result.access_token)
+			return true
 		}
+		return false
 	}
 
 	function logout() {
