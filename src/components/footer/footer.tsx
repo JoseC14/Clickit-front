@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom"
 import LinkFooter from "./linkFooter"
 
 export default function Footer() {
@@ -29,7 +30,11 @@ export default function Footer() {
 					</ul>
 				</div>
 			</div>
-			<p className=" p-5">José Carlos Pereira Vieira</p>
+			<div className="flex flex-col">
+				<p className=" p-5">José Carlos Pereira Vieira</p>
+
+				<Link to={"/login"}>Painel do Administrador</Link>
+			</div>
 		</footer>
 	)
 }
