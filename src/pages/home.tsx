@@ -35,7 +35,7 @@ export default function Home() {
 						<input
 							value={originalUrl}
 							onChange={(e) => setOriginalUrl(e.target.value)}
-							className="w-60 border border-solid border-black p-3 w-md"></input>
+							className=" sm:w-3xs md:w-md border border-solid border-black p-3"></input>
 						<button
 							type="submit"
 							className="text-center bg-[#333332] hover:text-gray-400 hover:bg-[#111111] transition text-white p-3 cursor-pointer">
